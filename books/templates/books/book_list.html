@@ -1,0 +1,11 @@
+<h1>Ma bibliothèque CozyShelf 📚</h1>
+
+{% for book in books %}
+    <div style="margin-bottom:20px;">
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }}</p>
+        <p>Status : {{ book.status }}</p>
+    </div>
+{% empty %}
+    <p>Aucun livre pour le moment.</p>
+{% endfor %}
