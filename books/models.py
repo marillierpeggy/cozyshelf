@@ -29,5 +29,11 @@ class Book(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
+    @property
+    def progress_percentage(self):
+        if self.page_count and self.page_count > 0:
+            return round((self.current_page / self.page_count) * 100)
+        return 0
+
     def __str__(self):
         return self.title

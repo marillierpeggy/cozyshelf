@@ -5,7 +5,24 @@
 <h2>📖 Lecture en cours</h2>
 
 {% if reading_book %}
-    <p>{{ reading_book.title }}</p>
+    <h3>{{ reading_book.title }}</h3>
+
+    <p>
+        {{ reading_book.current_page }}
+        /
+        {{ reading_book.page_count }}
+        pages
+    </p>
+
+    <p>
+        {{ reading_book.progress_percentage }}%
+
+        <progress
+            value="{{ reading_book.progress_percentage }}"
+            max="100">
+        </progress>
+    </p>
+
 {% else %}
     <p>Aucune lecture en cours.</p>
 {% endif %}
