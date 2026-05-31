@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import book_list
+from .views import home
 
 urlpatterns = [
-    path("", book_list, name="book_list"),
+    path("", home, name="home"),
 ]

@@ -1,0 +1,29 @@
+{% extends "books/base.html" %}
+
+{% block content %}
+
+<h2>📖 Lecture en cours</h2>
+
+{% if reading_book %}
+    <p>{{ reading_book.title }}</p>
+{% else %}
+    <p>Aucune lecture en cours.</p>
+{% endif %}
+
+<hr>
+
+<h2>🎯 Challenge annuel</h2>
+
+<p>{{ finished_books_count }} livres terminés</p>
+
+<hr>
+
+<h2>📚 Ma PAL</h2>
+
+<ul>
+{% for book in tbr_books %}
+    <li>{{ book.title }}</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

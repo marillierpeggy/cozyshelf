@@ -18,6 +18,8 @@ class Book(models.Model):
 
     page_count = models.IntegerField(null=True, blank=True)
 
+    current_page = models.IntegerField(default=0)
+
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="tbr")
 
     rating = models.IntegerField(null=True, blank=True)  # 1 à 5 par exemple
